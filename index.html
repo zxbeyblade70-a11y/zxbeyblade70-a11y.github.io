@@ -1,0 +1,1992 @@
+<!DOCTYPE html>
+<html lang="th" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WildScape // Premium Nature Wallpapers</title>
+    <!-- โหลด Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- โหลดฟอนต์ Syne และ Inter เพื่อความหรูหราของหน้าเว็บ -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Syne:wght@500;700;800&family=Anuphan:wght@300;400;500;600;750&display=swap" rel="stylesheet">
+    <!-- ไอคอน Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        // คอนฟิกูเรชันหลักของ Tailwind สำหรับสร้างชุดสีป่าไม้เข้มขรึมระดับพรีเมียม
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Anuphan', 'Inter', 'sans-serif'],
+                        syne: ['Syne', 'sans-serif'],
+                    },
+                    colors: {
+                        forest: {
+                            50: '#f2f8f5',
+                            100: '#e1efe8',
+                            200: '#c5dfd3',
+                            300: '#9bc8b5',
+                            400: '#6ca991',
+                            500: '#4c8d75',
+                            600: '#3a715c',
+                            700: '#305b4b',
+                            800: '#284a3e',
+                            900: '#223e35',
+                            950: '#0b1e14', // สีดำอมเขียวเข้มสไตล์ผืนป่าทึบ
+                        },
+                    },
+                    backdropBlur: {
+                        xs: '2px',
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 8s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'drift-slow': 'drift 25s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        drift: {
+                            '0%, 100%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '50%': { transform: 'translate(40px, -60px) scale(1.15)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* ตัวเลื่อนความสูง (Scrollbar) รูปแบบมินิมอล */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #050c09;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e3a2f;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #2d5a47;
+        }
+
+        /* เอฟเฟกต์กระจกใส (Glassmorphism) */
+        .glass-panel {
+            background: rgba(11, 30, 20, 0.45);
+            backdrop-filter: blur(16px) saturate(140%);
+            -webkit-backdrop-filter: blur(16px) saturate(140%);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .glass-panel-heavy {
+            background: rgba(5, 12, 9, 0.85);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .glass-card {
+            background: rgba(11, 30, 20, 0.35);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .glass-card:hover {
+            background: rgba(15, 45, 30, 0.5);
+            border-color: rgba(76, 141, 117, 0.3);
+            box-shadow: 0 15px 30px -10px rgba(0, 0, 0, 0.6), 0 0 15px 2px rgba(76, 141, 117, 0.15);
+            transform: translateY(-4px);
+        }
+
+        .glass-pill {
+            background: rgba(11, 30, 20, 0.6);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .glass-input {
+            background: rgba(5, 12, 9, 0.6);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .glass-input:focus {
+            background: rgba(11, 30, 20, 0.8);
+            border-color: rgba(76, 141, 117, 0.5);
+            box-shadow: 0 0 15px rgba(76, 141, 117, 0.2);
+            outline: none;
+        }
+
+        /* เอฟเฟกต์แสงแดดส่องเป็นลำแสง */
+        .sunlight-ray {
+            background: linear-gradient(135deg, rgba(255, 250, 220, 0.12) 0%, rgba(255, 250, 220, 0) 50%, rgba(255, 250, 220, 0) 100%);
+            mix-blend-mode: overlay;
+            pointer-events: none;
+        }
+
+        /* เอฟเฟกต์หมอกเคลื่อนตัวอย่างช้าๆ */
+        .fog-overlay {
+            background: linear-gradient(to right, transparent, rgba(255,255,255,0.02) 25%, rgba(255,255,255,0.05) 50%, rgba(255,255,255,0.02) 75%, transparent);
+            filter: blur(20px);
+            transform: translate3d(0, 0, 0);
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="bg-[#050C09] text-gray-100 font-sans min-h-screen selection:bg-forest-500 selection:text-white relative overflow-x-hidden">
+
+    <!-- เลเยอร์สร้างเอฟเฟกต์จำลองสภาพแวดล้อม -->
+    <div class="fixed inset-0 z-10 pointer-events-none">
+        <!-- แคนวาสสำหรับใบไม้ร่วงและฝุ่นละอองแสง -->
+        <canvas id="leavesCanvas" class="w-full h-full"></canvas>
+    </div>
+    
+    <div class="fixed inset-0 z-15 pointer-events-none transition-opacity duration-1000 opacity-0" id="rainLayer">
+        <!-- แคนวาสสำหรับเอฟเฟกต์ฝนตกสดๆ -->
+        <canvas id="rainCanvas" class="w-full h-full"></canvas>
+    </div>
+
+    <!-- เลเยอร์หมอกไหลเอื่อยๆ -->
+    <div class="fixed inset-0 z-12 pointer-events-none opacity-0 transition-opacity duration-1000" id="fogLayer">
+        <div class="absolute inset-0 bg-[#0c1f15] opacity-20"></div>
+        <div class="absolute top-1/4 -left-[50%] w-[200%] h-1/2 fog-overlay animate-drift-slow"></div>
+        <div class="absolute top-2/4 -left-[40%] w-[180%] h-1/3 fog-overlay animate-drift-slow" style="animation-delay: -5s; animation-direction: reverse;"></div>
+    </div>
+
+    <!-- เลเยอร์ลำแสงสีทอง -->
+    <div class="fixed inset-0 z-11 pointer-events-none opacity-0 transition-opacity duration-1000" id="sunlightLayer">
+        <div class="absolute inset-0 sunlight-ray"></div>
+        <div class="absolute inset-0 bg-gradient-to-tr from-amber-500/5 via-transparent to-transparent mix-blend-color-dodge"></div>
+    </div>
+
+    <!-- การไล่โทนสีพื้นหลังด้านหลังเว็บ -->
+    <div class="absolute top-0 left-0 w-full h-[120vh] bg-gradient-to-b from-[#08170f] via-[#050c09] to-[#050c09] -z-20"></div>
+    <div class="absolute top-[20vh] right-[10vw] w-[50vw] h-[50vw] bg-emerald-950/20 rounded-full blur-[120px] -z-20 animate-pulse-slow"></div>
+    <div class="absolute top-[80vh] left-[5vw] w-[40vw] h-[40vw] bg-teal-950/10 rounded-full blur-[100px] -z-20"></div>
+
+    <!-- ตัวควบคุมเสียงผ่อนคลาย (แท็บลอยตัวด้านล่างซ้าย) -->
+    <div class="fixed bottom-6 left-6 z-40">
+        <div class="glass-panel rounded-2xl p-4 shadow-2xl flex items-center gap-4 border border-forest-800/30">
+            <button id="ambientToggleBtn" class="w-12 h-12 rounded-xl bg-forest-600/30 hover:bg-forest-600/50 border border-forest-500/30 flex items-center justify-center text-forest-300 transition-all hover:scale-105 active:scale-95" title="สลับเปิด/ปิดเสียงคลื่นความถี่ธรรมชาติ">
+                <i id="ambientIcon" class="fa-solid fa-volume-xmark text-lg"></i>
+            </button>
+            <div class="pr-2">
+                <p class="text-[10px] text-forest-400 font-bold tracking-wider" data-i18n="ambience_title">คลื่นเสียงบำบัด</p>
+                <select id="ambientSelect" class="bg-transparent text-sm font-semibold text-gray-200 outline-none border-none cursor-pointer pr-4">
+                    <option value="forest" class="bg-[#0b1e14] text-gray-200" data-i18n="sound_forest">🌲 ลมป่ากระซิบ</option>
+                    <option value="rain" class="bg-[#0b1e14] text-gray-200" data-i18n="sound_rain">🌧️ พายุฝนคะนอง</option>
+                    <option value="ocean" class="bg-[#0b1e14] text-gray-200" data-i18n="sound_ocean">🌊 คลื่นทะเลเหงา</option>
+                    <option value="crickets" class="bg-[#0b1e14] text-gray-200" data-i18n="sound_crickets">🌙 คริกเก็ตราตรี</option>
+                </select>
+            </div>
+            <audio id="ambientAudio" loop preload="auto" class="hidden"></audio>
+        </div>
+    </div>
+
+    <!-- แถบเมนูด้านบน (NAVIGATION BAR) -->
+    <nav class="sticky top-0 z-40 w-full border-b border-forest-950/30 transition-all duration-300" id="mainNav">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+            <!-- โลโก้แบรนด์ -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-700 to-forest-400 flex items-center justify-center shadow-lg group-hover:rotate-12 transition-transform duration-300">
+                    <i class="fa-solid fa-seedling text-white text-lg"></i>
+                </div>
+                <div>
+                    <h1 class="font-syne text-xl font-extrabold tracking-widest text-white leading-none">AURA</h1>
+                    <span class="text-[10px] tracking-widest text-forest-400 font-medium uppercase" data-i18n="logo_sub">วิหารแห่งธรรมชาติ</span>
+                </div>
+            </a>
+
+            <!-- ปุ่มฟังก์ชันการทำงาน และ ส่วนสลับภาษา -->
+            <div class="flex items-center gap-3">
+                <!-- ดรอปดาวน์เลือกภาษา (Language Switcher) -->
+                <div class="relative inline-block text-left">
+                    <select id="langSelect" class="glass-pill py-2.5 px-3 rounded-full text-xs font-semibold text-gray-300 hover:text-white transition-all bg-transparent outline-none border border-forest-800/40 cursor-pointer">
+                        <option value="th" class="bg-[#0b1e14] text-gray-200">🇹🇭 ไทย</option>
+                        <option value="en" class="bg-[#0b1e14] text-gray-200">🇺🇸 EN</option>
+                        <option value="es" class="bg-[#0b1e14] text-gray-200">🇪🇸 ES</option>
+                        <option value="ja" class="bg-[#0b1e14] text-gray-200">🇯🇵 日本語</option>
+                    </select>
+                </div>
+
+                <!-- ปลั๊กอินคลังภาพที่ชื่นชอบ -->
+                <button id="viewFavoritesBtn" class="relative glass-pill py-2.5 px-4 md:px-5 rounded-full text-xs font-semibold text-gray-300 hover:text-white hover:border-forest-500/40 transition-all flex items-center gap-2">
+                    <i class="fa-solid fa-heart text-rose-500"></i>
+                    <span class="hidden sm:inline" data-i18n="nav_favorites">ที่ชื่นชอบ</span>
+                    <span id="favoriteCountBadge" class="bg-forest-500 text-white text-[10px] font-bold w-4 h-4 md:w-5 md:h-5 rounded-full flex items-center justify-center shadow-md border border-forest-400">0</span>
+                </button>
+
+                <!-- รายการปรับแต่งภาพจำลองสภาพภูมิอากาศ -->
+                <div class="relative inline-block text-left" id="weatherDropdownContainer">
+                    <button id="weatherMenuBtn" class="glass-pill py-2.5 px-4 rounded-full text-xs font-semibold text-gray-300 hover:text-white transition-all flex items-center gap-2">
+                        <i class="fa-solid fa-cloud-sun text-emerald-400"></i>
+                        <span class="hidden md:inline" data-i18n="nav_weather">สภาวะจำลอง</span>
+                        <i class="fa-solid fa-chevron-down text-[10px] opacity-75"></i>
+                    </button>
+                    <!-- แผงหน้าปัดปรับสภาพอากาศ -->
+                    <div id="weatherMenu" class="hidden absolute right-0 mt-3 w-56 rounded-2xl glass-panel-heavy p-3 shadow-2xl border border-forest-800/40 z-50">
+                        <h3 class="text-[10px] font-bold text-forest-400 uppercase px-3 pt-1 pb-2" data-i18n="weather_title">สลับบรรยากาศการรับชม</h3>
+                        <div class="space-y-1">
+                            <button id="toggleRainBtn" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-forest-900/40 text-gray-300 hover:text-white flex items-center justify-between transition-all">
+                                <span class="flex items-center gap-2.5 text-xs"><i class="fa-solid fa-cloud-showers-heavy text-sky-400 w-5"></i> <span data-i18n="effect_rain">สายฝนสดๆ</span></span>
+                                <div class="w-8 h-4 bg-gray-700 rounded-full relative transition-all" id="rainSwitch"><div class="w-3.5 h-3.5 bg-white rounded-full absolute top-[1px] left-[1px] transition-all" id="rainSwitchThumb"></div></div>
+                            </button>
+                            <button id="toggleFogBtn" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-forest-900/40 text-gray-300 hover:text-white flex items-center justify-between transition-all">
+                                <span class="flex items-center gap-2.5 text-xs"><i class="fa-solid fa-smog text-teal-300 w-5"></i> <span data-i18n="effect_fog">สายหมอกหนาทึบ</span></span>
+                                <div class="w-8 h-4 bg-gray-700 rounded-full relative transition-all" id="fogSwitch"><div class="w-3.5 h-3.5 bg-white rounded-full absolute top-[1px] left-[1px] transition-all" id="fogSwitchThumb"></div></div>
+                            </button>
+                            <button id="toggleSunlightBtn" class="w-full text-left px-3 py-2.5 rounded-xl hover:bg-forest-900/40 text-gray-300 hover:text-white flex items-center justify-between transition-all">
+                                <span class="flex items-center gap-2.5 text-xs"><i class="fa-solid fa-sun text-amber-400 w-5"></i> <span data-i18n="effect_sun">ลำแสงแดดอ่อน</span></span>
+                                <div class="w-8 h-4 bg-gray-700 rounded-full relative transition-all" id="sunlightSwitch"><div class="w-3.5 h-3.5 bg-white rounded-full absolute top-[1px] left-[1px] transition-all" id="sunlightSwitchThumb"></div></div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ส่วนฮีโร่หน้าหลัก (HERO SECTION) -->
+    <header class="relative w-full h-[85vh] flex items-center justify-center overflow-hidden px-6">
+        <div class="absolute inset-0 -z-30 scale-105">
+            <!-- ภาพพื้นหลังด้านบนสุด -->
+            <img src="https://images.unsplash.com/photo-1511497584788-876760111969?q=80&w=2000&auto=format&fit=crop" 
+                 alt="[ภาพของ แคนูป่าสนโบราณและแสงอาทิตย์ยามรุ่งสาง]" 
+                 class="w-full h-full object-cover brightness-[0.38] contrast-[1.05] transition-transform duration-1000 scale-[1.02]"
+                 id="heroBgImage">
+            <div class="absolute inset-0 bg-gradient-to-t from-[#050C09] via-transparent to-[#050C09]/60"></div>
+        </div>
+
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex items-center gap-3 py-2 px-4 rounded-full glass-pill z-20 text-xs text-forest-300">
+            <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping"></span>
+            <span data-i18n="hero_footer">กำลังสัมผัสกับอนุภาคป่าไม้และเสียงคลื่นสมองรอบทิศทาง</span>
+        </div>
+
+        <div class="max-w-4xl text-center space-y-6 z-20 animate-fade-in-up">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-pill border border-emerald-500/20 text-[10px] font-bold tracking-widest text-emerald-300 uppercase">
+                <i class="fa-solid fa-tree"></i> <span data-i18n="hero_pill">วอลเปเปอร์ธรรมชาติระดับพรีเมียม</span>
+            </div>
+            
+            <h2 class="font-syne text-4xl md:text-7xl font-extrabold tracking-tight text-white leading-tight">
+                <span data-i18n="hero_title1">ดำดิ่งสู่โลกแห่ง</span> <br class="hidden md:block"> 
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-300 via-teal-400 to-amber-200" data-i18n="hero_title2">ทัศนียภาพอันบริสุทธิ์</span>
+            </h2>
+            
+            <p class="max-w-xl mx-auto text-xs md:text-sm text-forest-200 font-light leading-relaxed" data-i18n="hero_desc">
+                ดื่มด่ำไปกับภาพพื้นหลังความละเอียดสูงพิเศษและสภาวะแวดล้อมที่ได้รับการปรับแต่งมาอย่างดี เลือกปรับแต่งระดับสภาพอากาศเพื่อการพักผ่อนทางสายตาอย่างไร้ขีดจำกัด
+            </p>
+
+            <!-- แถบค้นหาข้อมูล -->
+            <div class="max-w-lg mx-auto pt-4 relative">
+                <div class="relative flex items-center">
+                    <i class="fa-solid fa-magnifying-glass absolute left-5 text-forest-400 text-sm"></i>
+                    <input type="text" 
+                           id="heroSearchInput" 
+                           placeholder="ค้นหาผืนป่า, ยอดเขาเคล้าสายหมอก, มหาสมุทร..." 
+                           class="w-full pl-12 pr-28 py-4.5 rounded-2xl glass-input text-xs text-white placeholder-forest-400 focus:outline-none shadow-2xl">
+                    <button id="heroSearchBtn" class="absolute right-2 px-5 py-2.5 bg-gradient-to-tr from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-white rounded-xl text-xs font-bold tracking-wider uppercase transition-all shadow-md hover:shadow-emerald-900/50 hover:scale-[1.02] active:scale-[0.98]" data-i18n="search_btn">
+                        ค้นหา
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- คลังเนื้อหาหลัก (MAIN GALLERY CONTENT) -->
+    <main class="max-w-7xl mx-auto px-6 py-12 space-y-12">
+        
+        <!-- แถบปุ่มหมวดหมู่หลัก (CATEGORY CHIPS) -->
+        <section class="space-y-6">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div>
+                    <h3 class="font-syne text-2xl font-bold tracking-wide text-white" data-i18n="category_title">หมวดหมู่สิ่งแวดล้อม</h3>
+                    <p class="text-xs text-forest-400" data-i18n="category_subtitle">ร่วมออกสำรวจมิติทางธรรมชาติที่โดดเด่นของโลกเรา</p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span class="text-xs text-forest-400" data-i18n="total_count_label">รูปภาพทั้งหมดในระบบ:</span>
+                    <span id="wallpaperCount" class="bg-forest-900/60 border border-forest-800/40 text-forest-300 text-xs px-2.5 py-1 rounded-md font-semibold">0</span>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-3 overflow-x-auto pb-4 pt-1 -mx-6 px-6 md:mx-0 md:px-0 scroll-smooth" id="categoryChips">
+                <!-- ข้อมูลหมวดหมู่ภาพจะถูกเรนเดอร์โดย JavaScript -->
+            </div>
+        </section>
+
+        <!-- แถบระบุผลลัพธ์การค้นหาและการจัดเรียง -->
+        <section class="flex flex-col md:flex-row items-center justify-between gap-4 border-b border-forest-900/40 pb-6">
+            <div class="flex flex-wrap items-center gap-3">
+                <h4 class="text-xs font-bold uppercase tracking-wider text-gray-400" id="galleryTitle" data-i18n="gallery_all">แสดงภาพพื้นหลังทั้งหมด</h4>
+                <span class="hidden" id="clearFilterBtnContainer">
+                    <button id="clearFilterBtn" class="text-xs text-emerald-400 hover:text-emerald-300 underline font-semibold transition-colors" data-i18n="clear_filter">ล้างตัวกรองทั้งหมด</button>
+                </span>
+            </div>
+            
+            <div class="flex items-center gap-4 w-full md:w-auto justify-between md:justify-end">
+                <div class="flex items-center gap-2">
+                    <label for="sortSelect" class="text-xs text-forest-400" data-i18n="sort_label">เรียงลำดับ:</label>
+                    <select id="sortSelect" class="bg-forest-950/80 border border-forest-800/40 text-xs text-gray-200 px-3 py-1.5 rounded-lg outline-none cursor-pointer hover:border-forest-700/50">
+                        <option value="featured" data-i18n="sort_featured">ภาพที่แนะนำ</option>
+                        <option value="popular" data-i18n="sort_popular">ยอดนิยม/ดาวน์โหลดสูงสุด</option>
+                        <option value="scenery" data-i18n="sort_landscape">จัดตามภาพแนวนอนเด่น</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <!-- กริดแสดงผลวอลเปเปอร์ (WALLPAPER GRID) -->
+        <section class="min-h-[400px] relative">
+            <!-- หน้าต่างแจ้งเตือนเมื่อไม่พบข้อมูลการค้นหา -->
+            <div id="noResults" class="hidden flex-col items-center justify-center text-center py-24 space-y-4">
+                <div class="w-20 h-20 rounded-full bg-forest-950/80 flex items-center justify-center border border-forest-800/30">
+                    <i class="fa-solid fa-wind text-3xl text-forest-400"></i>
+                </div>
+                <div>
+                    <h5 class="text-lg font-bold text-white" data-i18n="no_results_title">สายลมเงียบสงัด...</h5>
+                    <p class="text-xs text-forest-400 max-w-sm mt-1" data-i18n="no_results_desc">เราไม่พบวอลเปเปอร์ที่ตรงกับเกณฑ์การค้นหาของคุณ ลองออกเดินทางสำรวจด้วยหัวข้อใหม่อีกครั้งกันนะ!</p>
+                </div>
+                <button id="resetSearchBtn" class="px-5 py-2.5 bg-forest-800 hover:bg-forest-700 text-white text-xs font-bold tracking-wider uppercase rounded-xl transition-all" data-i18n="no_results_btn">
+                    รีเซ็ตการค้นหา
+                </button>
+            </div>
+
+            <!-- โครงสร้างกริดหลัก -->
+            <div id="wallpaperGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 transition-all duration-500">
+                <!-- ข้อมูลภาพวอลเปเปอร์จะถูกแทรกที่นี่โดย JavaScript -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ป๊อปอัพพรีวิวรายละเอียดภาพขั้นสูง (PREMIUM IMAGE DETAIL MODAL) -->
+    <div id="wallpaperModal" class="fixed inset-0 z-50 hidden overflow-y-auto" role="dialog" aria-modal="true">
+        <div class="fixed inset-0 bg-[#050C09]/90 backdrop-blur-xl transition-opacity duration-300" id="modalBackdrop"></div>
+
+        <div class="flex min-h-full items-center justify-center p-4 sm:p-6 md:p-10 z-50 relative">
+            <div class="glass-panel-heavy rounded-3xl w-full max-w-6xl overflow-hidden shadow-2xl border border-forest-800/30 flex flex-col lg:flex-row transition-all transform scale-95 opacity-0 duration-300" id="modalContainer">
+                
+                <!-- ด้านซ้าย: การแสดงรูปภาพใหญ่พร้อมพรีโหลดเดอร์ -->
+                <div class="w-full lg:w-[65%] bg-black relative flex items-center justify-center min-h-[300px] sm:min-h-[400px] lg:min-h-[600px] group">
+                    <div class="absolute inset-0 bg-gradient-to-b from-transparent to-black/40 z-10 pointer-events-none"></div>
+                    
+                    <div id="modalImgPreloader" class="absolute inset-0 flex items-center justify-center bg-[#050c09] z-20">
+                        <div class="flex flex-col items-center gap-3">
+                            <div class="w-10 h-10 border-4 border-emerald-500/20 border-t-emerald-400 rounded-full animate-spin"></div>
+                            <span class="text-xs text-forest-400 tracking-widest uppercase font-mono" data-i18n="mod_loading">ปรับแต่งสเปกตรัมแสงภาพ...</span>
+                        </div>
+                    </div>
+
+                    <img id="modalImg" src="" alt="[ภาพวอลเปเปอร์หลักความละเอียดสูงพิเศษ]" class="w-full h-full object-cover transition-all duration-700 max-h-[85vh]">
+
+                    <div class="absolute top-4 left-4 z-20 flex gap-2">
+                        <span id="modalCategoryPill" class="glass-pill px-3 py-1 rounded-full text-[10px] font-bold tracking-wider uppercase text-emerald-300">Forest</span>
+                    </div>
+                </div>
+
+                <!-- ด้านขวา: รายละเอียดสเปกของภาพและการดาวน์โหลด -->
+                <div class="w-full lg:w-[35%] p-6 sm:p-8 flex flex-col justify-between space-y-8 bg-[#07130c]/95">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[10px] font-bold tracking-widest text-forest-400 uppercase" data-i18n="mod_specs">ข้อมูลทางเทคนิคของภาพ</span>
+                            <button id="closeModalBtn" class="w-9 h-9 rounded-full bg-forest-900/60 hover:bg-forest-900 border border-forest-800/40 flex items-center justify-center text-gray-300 hover:text-white transition-all">
+                                <i class="fa-solid fa-xmark"></i>
+                            </button>
+                        </div>
+
+                        <div class="space-y-1">
+                            <h4 id="modalTitle" class="font-syne text-2xl font-bold tracking-wide text-white">Mossy Forest Sentinel</h4>
+                            <p class="text-xs text-forest-400"><span data-i18n="mod_captured">ถ่ายภาพโดย</span> <span id="modalPhotographer" class="text-gray-300 font-medium">Elena Myers</span></p>
+                        </div>
+                    </div>
+
+                    <!-- ตารางแจกแจงรายละเอียดสเปกของรูปภาพ -->
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-forest-950/50 p-3 rounded-2xl border border-forest-900/30">
+                            <p class="text-[9px] text-forest-400 uppercase tracking-widest" data-i18n="spec_resolution">สัดส่วนพิกเซล</p>
+                            <p id="modalRes" class="text-xs font-semibold text-gray-200 mt-1">3840 x 2160</p>
+                        </div>
+                        <div class="bg-forest-950/50 p-3 rounded-2xl border border-forest-900/30">
+                            <p class="text-[9px] text-forest-400 uppercase tracking-widest" data-i18n="spec_format">รูปแบบไฟล์</p>
+                            <p class="text-xs font-semibold text-gray-200 mt-1">Ultra HD JPG</p>
+                        </div>
+                        <div class="bg-forest-950/50 p-3 rounded-2xl border border-forest-900/30">
+                            <p class="text-[9px] text-forest-400 uppercase tracking-widest" data-i18n="spec_downloads">ยอดดาวน์โหลด</p>
+                            <p id="modalDownloads" class="text-xs font-semibold text-gray-200 mt-1">12,840</p>
+                        </div>
+                        <div class="bg-forest-950/50 p-3 rounded-2xl border border-forest-900/30">
+                            <p class="text-[9px] text-forest-400 uppercase tracking-widest" data-i18n="spec_size">ขนาดไฟล์</p>
+                            <p id="modalSize" class="text-xs font-semibold text-gray-200 mt-1">4.2 MB</p>
+                        </div>
+                    </div>
+
+                    <!-- พาเลทสีธรรมชาติที่ถอดรหัสออกมาจากภาพ (คัดลอกได้เมื่อคลิก) -->
+                    <div class="space-y-2.5">
+                        <p class="text-[9px] text-forest-400 uppercase tracking-widest" data-i18n="mod_palette_title">พาเลทเฉดสีของภาพ (คลิกเพื่อคัดลอกโค้ดสี)</p>
+                        <div class="flex items-center gap-2" id="modalPaletteContainer">
+                            <!-- บล็อกพาเลทจะถูกสร้างขึ้นมาใหม่โดยอิงจากสเปกภาพใน DB -->
+                        </div>
+                    </div>
+
+                    <!-- ส่วนปุ่มกดแอ็กชันต่าง ๆ -->
+                    <div class="space-y-3 pt-6 border-t border-forest-900/40">
+                        <div class="space-y-2">
+                            <label for="resolutionSelect" class="text-xs text-forest-400 block font-semibold" data-i18n="quality_label">เลือกระดับคุณภาพความละเอียด:</label>
+                            <select id="resolutionSelect" class="w-full bg-forest-950/90 border border-forest-800/40 text-xs text-gray-200 px-4 py-3 rounded-xl outline-none cursor-pointer focus:border-forest-500/50">
+                                <option value="original" data-i18n="opt_original">ขนาดจริงความละเอียดสูงที่สุด (UHD Original)</option>
+                                <option value="desktop" data-i18n="opt_desktop">สัดส่วนหน้าจอคอมพิวเตอร์มาตรฐาน (1920x1080)</option>
+                                <option value="mobile" data-i18n="opt_mobile">สัดส่วนโทรศัพท์แนวตั้งสูงสุด (1080x1920)</option>
+                            </select>
+                        </div>
+
+                        <div class="flex items-center gap-3 pt-2">
+                            <button id="modalDownloadBtn" class="flex-1 py-4 bg-gradient-to-tr from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-white rounded-xl text-xs font-bold tracking-wider uppercase transition-all shadow-lg hover:shadow-emerald-950/40 flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-arrow-down-long"></i>
+                                <span data-i18n="btn_download">ดาวน์โหลดสภาพบรรยากาศ</span>
+                            </button>
+                            <button id="modalFavBtn" class="w-14 h-14 rounded-xl bg-forest-900/60 hover:bg-forest-900 border border-forest-800/40 flex items-center justify-center transition-all group" title="บันทึกภาพที่ถูกใจ">
+                                <i id="modalFavIcon" class="fa-regular fa-heart text-xl text-gray-400 group-hover:text-rose-500 transition-all"></i>
+                            </button>
+                        </div>
+
+                        <div id="modalNotification" class="hidden text-center py-2 bg-emerald-950/40 border border-emerald-500/20 text-emerald-300 text-xs rounded-lg transition-all animate-pulse">
+                            <i class="fa-solid fa-circle-check mr-1.5"></i> <span data-i18n="download_started">เริ่มการดาวน์โหลดเรียบร้อยแล้ว!</span>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- ส่วนพ็อพแสดงผลข้อความแจ้งเตือนด่วน (TOAST NOTIFICATION) -->
+    <div id="toastNotification" class="fixed top-6 right-6 z-50 pointer-events-none transform translate-y-[-20px] opacity-0 transition-all duration-300">
+        <div class="glass-panel-heavy py-3.5 px-6 rounded-2xl flex items-center gap-3 border border-emerald-500/20 shadow-2xl">
+            <div class="w-8 h-8 rounded-full bg-emerald-500/20 flex items-center justify-center text-emerald-400 text-sm">
+                <i id="toastIcon" class="fa-solid fa-check"></i>
+            </div>
+            <div>
+                <p id="toastMessage" class="text-xs font-semibold text-white">บันทึกเรียบร้อย!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ส่วนท้ายสุดของเว็บไซต์ (FOOTER) -->
+    <footer class="border-t border-forest-950/40 bg-[#040907] py-16 relative">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-12">
+            
+            <div class="space-y-4 md:col-span-2">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-700 to-forest-400 flex items-center justify-center shadow-lg">
+                        <i class="fa-solid fa-seedling text-white text-lg"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-syne text-xl font-extrabold tracking-widest text-white leading-none">AURA</h4>
+                        <span class="text-[10px] tracking-widest text-forest-400 font-medium uppercase" data-i18n="logo_sub">วิหารแห่งธรรมชาติ</span>
+                    </div>
+                </div>
+                <p class="text-xs text-forest-300 max-w-sm font-light leading-relaxed" data-i18n="footer_brand_desc">
+                    แกลเลอรีภาพพื้นหลังระดับอัลตราพรีเมียมที่รวบรวมช่วงเวลาธรรมชาติของผืนป่า ท้องทะเล และขุนเขาอันเงียบสงบ เพื่อนำความสงบมาสู่อุปกรณ์ดิจิทัลของคุณทุกวัน
+                </p>
+                <div class="flex items-center gap-3 pt-2">
+                    <a href="#" class="w-9 h-9 rounded-full bg-forest-900/40 hover:bg-forest-900 border border-forest-800/20 flex items-center justify-center text-forest-300 hover:text-white transition-all"><i class="fa-brands fa-x-twitter"></i></a>
+                    <a href="#" class="w-9 h-9 rounded-full bg-forest-900/40 hover:bg-forest-900 border border-forest-800/20 flex items-center justify-center text-forest-300 hover:text-white transition-all"><i class="fa-brands fa-unsplash"></i></a>
+                    <a href="#" class="w-9 h-9 rounded-full bg-forest-900/40 hover:bg-forest-900 border border-forest-800/20 flex items-center justify-center text-forest-300 hover:text-white transition-all"><i class="fa-brands fa-pinterest"></i></a>
+                </div>
+            </div>
+
+            <!-- ทางลัดหมวดหมู่ของภาพ -->
+            <div class="space-y-4">
+                <h5 class="text-[10px] font-bold tracking-widest text-white uppercase" data-i18n="footer_links_title">มิติธรรมชาติยอดนิยม</h5>
+                <ul class="space-y-2 text-xs text-forest-400">
+                    <li><a href="#galleryTitle" onclick="setCategoryFilter('Forest')" class="hover:text-emerald-300 transition-colors" data-i18n="cat_forest_link">อาณาจักรป่าดิบชื้น</a></li>
+                    <li><a href="#galleryTitle" onclick="setCategoryFilter('Mountains')" class="hover:text-emerald-300 transition-colors" data-i18n="cat_mountain_link">หุบเขาสูงยอดสีขาว</a></li>
+                    <li><a href="#galleryTitle" onclick="setCategoryFilter('Ocean')" class="hover:text-emerald-300 transition-colors" data-i18n="cat_ocean_link">ผืนน้ำทะเลลึกสีคราม</a></li>
+                    <li><a href="#galleryTitle" onclick="setCategoryFilter('Rainy Mood')" class="hover:text-emerald-300 transition-colors" data-i18n="cat_rain_link">ทัศนียภาพท่ามกลางเม็ดฝน</a></li>
+                </ul>
+            </div>
+
+            <!-- ข้อมูลลิขสิทธิ์และการใช้ประโยชน์ -->
+            <div class="space-y-4">
+                <h5 class="text-[10px] font-bold tracking-widest text-white uppercase" data-i18n="footer_license_title">สัญญาอนุญาต</h5>
+                <p class="text-[11px] text-forest-400 leading-relaxed font-light" data-i18n="footer_license_desc">
+                    รูปภาพทั้งหมดบนระบบถูกเผยแพร่ภายใต้สัญญาอนุญาตแบบเสรี Unsplash Open License คุณสามารถดัดแปลง ปรับเปลี่ยนเพื่อใช้ประโยชน์ส่วนตัวและเพื่อการค้าได้อย่างสมบูรณ์
+                </p>
+                <p class="text-[10px] text-forest-500">
+                    © 2026 AURA Interactive. All rights of atmosphere preserved.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- ระบบการทำงานของโค้ดโปรแกรมหลัก (DYNAMIC LOCALIZATION & ENGINE) -->
+    <script>
+        // ==========================================
+        // พจนานุกรมแปลภาษา (UI LOCALIZATION DATA)
+        // ==========================================
+        const TRANSLATIONS = {
+            th: {
+                logo_sub: "วิหารแห่งธรรมชาติ",
+                ambience_title: "คลื่นเสียงบำบัด",
+                sound_forest: "🌲 ลมป่ากระซิบ",
+                sound_rain: "🌧️ พายุฝนคะนอง",
+                sound_ocean: "🌊 คลื่นทะเลเหงา",
+                sound_crickets: "🌙 คริกเก็ตราตรี",
+                nav_favorites: "ที่ชอบ",
+                nav_weather: "สภาวะจำลอง",
+                weather_title: "สลับบรรยากาศการรับชม",
+                effect_rain: "สายฝนสดๆ",
+                effect_fog: "สายหมอกหนาทึบ",
+                effect_sun: "ลำแสงแดดอ่อน",
+                hero_pill: "ภาพพื้นหลังธรรมชาติระดับพรีเมียม",
+                hero_title1: "ดำดิ่งสู่โลกแห่ง",
+                hero_title2: "ทัศนียภาพอันบริสุทธิ์",
+                hero_desc: "ดื่มด่ำไปกับภาพพื้นหลังความละเอียดสูงพิเศษและสภาวะแวดล้อมจำลองอันแสนอบอุ่น ผ่อนคลายทั้งสายตาและจิตวิญญาณของคุณได้จากทุกอุปกรณ์",
+                search_btn: "ค้นหา",
+                hero_footer: "กำลังสัมผัสกับอนุภาคใบไม้ร่วงและเสียงบำบัดธรรมชาติ",
+                category_title: "หมวดหมู่สิ่งแวดล้อม",
+                category_subtitle: "ร่วมออกเดินทางสำรวจและปลดปล่อยหัวใจผ่านภาพถ่ายที่หลากหลาย",
+                total_count_label: "ภาพทั้งหมดในระบบ:",
+                gallery_all: "แสดงภาพพื้นหลังทั้งหมดในระบบ",
+                clear_filter: "ล้างตัวกรองทั้งหมดเพื่อเริ่มต้นใหม่",
+                sort_label: "จัดเรียงภาพโดย:",
+                sort_featured: "คอลเลกชันแนะนำเด่น",
+                sort_popular: "ยอดนิยม/ดาวน์โหลดสูงสุด",
+                sort_landscape: "เน้นภาพแนวขวางสวยงาม",
+                no_results_title: "สายลมอันแสนเงียบงัน...",
+                no_results_desc: "เราไม่พบคลังภาพที่ตรงกับการค้นหาของคุณ ลองใช้คำค้นหาใหม่อีกครั้งกันดูนะ!",
+                no_results_btn: "รีเซ็ตการค้นพบใหม่",
+                mod_loading: "กำลังถอดรหัสเฉดสีแสงความละเอียดสูง...",
+                mod_specs: "ข้อมูลสเปกทางเทคนิคของภาพ",
+                mod_captured: "ภาพโดย",
+                spec_resolution: "ขนาดภาพพิกเซล",
+                spec_format: "นามสกุลไฟล์",
+                spec_downloads: "ยอดดาวน์โหลด",
+                spec_size: "ขนาดพื้นที่ไฟล์",
+                mod_palette_title: "พาเลทสีที่สกัดได้ (คลิกโค้ดเพื่อคัดลอก)",
+                quality_label: "เลือกระดับความคมชัดของภาพสำหรับดาวน์โหลด:",
+                opt_original: "ความละเอียดต้นฉบับสูงสุด (UHD Original)",
+                opt_desktop: "ปรับขนาดมาตรฐานภาพแนวตั้งสำหรับคอมพิวเตอร์ (1920x1080)",
+                opt_mobile: "ปรับขนาดแนวตั้งสำหรับโทรศัพท์พกพา (1080x1920)",
+                btn_download: "ดาวน์โหลดไฟล์ภาพนี้เลย",
+                download_started: "เริ่มกระบวนการดาวน์โหลดแล้ว โปรดตรวจสอบที่หน้าต่างดาวน์โหลดของคุณ",
+                toast_saved: "บันทึกภาพนี้ลงในคอลเลกชันที่ถูกใจแล้ว!",
+                toast_removed: "ถอนรายการโปรดเรียบร้อยแล้ว",
+                toast_ambience: "ปรับสัญญาณบรรยากาศความถี่เสียงใหม่สำเร็จ",
+                toast_copy: "คัดลอกรหัสเฉดสีเรียบร้อยแล้ว:",
+                toast_rain: "เปิดใช้งานสภาวะจำลองฝนร่วงหล่น",
+                toast_fog: "จำลองกลุ่มหมอกหนาไหลผ่านผืนป่า",
+                toast_sun: "เปิดใช้งานคลื่นแสงสปอตไลท์แดดรำไร",
+                footer_brand_desc: "แกลเลอรีภาพพื้นหลังระดับอัลตราพรีเมียมที่รวบรวมช่วงเวลาธรรมชาติอันแสนสงบ เพื่อปรับสมดุลความสงบให้กับอุปกรณ์ดิจิทัลส่วนตัวของคุณทุกวัน",
+                footer_links_title: "มิติธรรมชาติยอดนิยม",
+                footer_license_title: "ลิขสิทธิ์สิทธิ์ภาพถ่าย",
+                footer_license_desc: "เนื้อหาภาพทั้งหมดได้รับการเผยแพร่อย่างเสรีภายใต้เงื่อนไข Unsplash Open License คุณสามารถดัดแปลงและใช้เพื่อการพาณิชย์ได้โดยไม่ต้องขออนุญาตเพิ่มเติม",
+                cat_forest_link: "อาณาจักรป่าดิบชื้น",
+                cat_mountain_link: "หุบเขาสูงเทือกเขามิลเลนเนียม",
+                cat_ocean_link: "ท้องทะเลกว้างสีคราม",
+                cat_rain_link: "ผืนป่าท่ามกลางเสียงฝน",
+                
+                // สำหรับการแปลชื่อหมวดหมู่ภาพ (Category Translation)
+                "All Realities": "สภาพแวดล้อมทั้งหมด",
+                "Forest": "ป่าไม้เงียบสงบ",
+                "Mountains": "ขุนเขาสูงระฟ้า",
+                "Ocean": "มหาสมุทรสีคราม",
+                "Waterfalls": "น้ำตกหินปูนสายใหญ่",
+                "Sunset": "ยามเย็นดวงอาทิตย์อัสดง",
+                "Rainy Mood": "ในวันที่สายฝนพรำ",
+                "Night Sky": "ท้องฟ้าราตรีกาลและแสงเหนือ",
+                "Showing All Wallpapers": "แสดงภาพวอลเปเปอร์ทั้งหมดในระบบ",
+                "Results for": "ผลลัพธ์การค้นหาสำหรับ"
+            },
+            en: {
+                logo_sub: "Nature Sanctuary",
+                ambience_title: "Ambience Player",
+                sound_forest: "🌲 Forest Whispers",
+                sound_rain: "🌧5 Deep Rainstorm",
+                sound_ocean: "🌊 Ocean Solitude",
+                sound_crickets: "🌙 Night Crickets",
+                nav_favorites: "Favorites",
+                nav_weather: "Atmo Effects",
+                weather_title: "Toggle Environments",
+                effect_rain: "Live Rain",
+                effect_fog: "Forest Fog",
+                effect_sun: "Sun Rays",
+                hero_pill: "Pure Atmospheric Backdrops",
+                hero_title1: "Grounded in",
+                hero_title2: "Earth's Symphony",
+                hero_desc: "Immerse yourself in high-resolution, premium desktop and mobile environments. Customize the weather, toggle realistic elements, and capture beautiful natural moments.",
+                search_btn: "Discover",
+                hero_footer: "Experiencing real-time forest particles & soundscapes",
+                category_title: "Atmospheres",
+                category_subtitle: "Filter through nature's diverse archetypes",
+                total_count_label: "Total Wallpapers:",
+                gallery_all: "Showing All Wallpapers",
+                clear_filter: "Clear filters",
+                sort_label: "Sort By:",
+                sort_featured: "Featured Collection",
+                sort_popular: "Most Downloaded",
+                sort_landscape: "Landscape Aspect",
+                no_results_title: "The winds are quiet...",
+                no_results_desc: "We couldn't find any wallpapers matching your filter criteria. Let's try another exploration!",
+                no_results_btn: "Reset Exploration",
+                mod_loading: "Enhancing Atmosphere...",
+                mod_specs: "Wallpaper Specifications",
+                mod_captured: "Captured by",
+                spec_resolution: "Dimensions",
+                spec_format: "Format",
+                spec_downloads: "Downloads",
+                spec_size: "File Size",
+                mod_palette_title: "Extracted Atmosphere Palette",
+                quality_label: "Choose Quality:",
+                opt_original: "Original UHD (Best Quality)",
+                opt_desktop: "Standard Desktop (1920x1080)",
+                opt_mobile: "Vertical Mobile Portrait (1080x1920)",
+                btn_download: "Download Atmosphere",
+                download_started: "Download started!",
+                toast_saved: "Atmosphere Saved to Favorites!",
+                toast_removed: "Removed from favorites",
+                toast_ambience: "Soundscape ambience synchronized",
+                toast_copy: "Copied Hex:",
+                toast_rain: "Rainscape effect initialized",
+                toast_fog: "Thick Forest Fog layered",
+                toast_sun: "Sunlight Rays activated",
+                footer_brand_desc: "A highly detailed interactive nature wallpaper curation project designed to bring serene landscape environments right into your screen.",
+                footer_links_title: "Atmospheric Realms",
+                footer_license_title: "Atmospheric Licenses",
+                footer_license_desc: "All static visual assets are completely free to utilize and modify for personal and commercial usage courtesy of the Unsplash Open license.",
+                cat_forest_link: "Mist-Bound Forests",
+                cat_mountain_link: "Stellar Alpine Summits",
+                cat_ocean_link: "Ocean Abyss & Currents",
+                cat_rain_link: "Melancholy Rainy Moods",
+
+                // สำหรับการแปลชื่อหมวดหมู่ภาพ
+                "All Realities": "All Realities",
+                "Forest": "Forest",
+                "Mountains": "Mountains",
+                "Ocean": "Ocean",
+                "Waterfalls": "Waterfalls",
+                "Sunset": "Sunset",
+                "Rainy Mood": "Rainy Mood",
+                "Night Sky": "Night Sky",
+                "Showing All Wallpapers": "Showing All Wallpapers",
+                "Results for": "Results for"
+            },
+            es: {
+                logo_sub: "Santuario de la Naturaleza",
+                ambience_title: "Ambiente Relajante",
+                sound_forest: "🌲 Susurros del Bosque",
+                sound_rain: "🌧️ Tormenta Profunda",
+                sound_ocean: "🌊 Soledad del Océano",
+                sound_crickets: "🌙 Grillos de la Noche",
+                nav_favorites: "Favoritos",
+                nav_weather: "Atmosféricos",
+                weather_title: "Alternar Ambientes",
+                effect_rain: "Lluvia en Vivo",
+                effect_fog: "Niebla del Bosque",
+                effect_sun: "Rayos de Sol",
+                hero_pill: "Fondos de Pantalla Atmosféricos",
+                hero_title1: "Conectado con la",
+                hero_title2: "Sinfonía de la Tierra",
+                hero_desc: "Sumérgete en entornos de alta resolución para escritorio y móvil. Personaliza el clima, activa elementos reales y captura momentos mágicos.",
+                search_btn: "Descubrir",
+                hero_footer: "Experimentando partículas de hojas y sonidos del bosque",
+                category_title: "Atmósferas",
+                category_subtitle: "Filtra a través de los diversos arquetipos naturales",
+                total_count_label: "Fondos Totales:",
+                gallery_all: "Mostrando todos los fondos de pantalla",
+                clear_filter: "Limpiar filtros",
+                sort_label: "Ordenar por:",
+                sort_featured: "Colección Destacada",
+                sort_popular: "Más Descargados",
+                sort_landscape: "Orientación Horizontal",
+                no_results_title: "Los vientos están calmados...",
+                no_results_desc: "No pudimos encontrar fondos de pantalla que coincidan con sus criterios. ¡Intentemos otra búsqueda!",
+                no_results_btn: "Reiniciar Búsqueda",
+                mod_loading: "Optimizando Atmósfera...",
+                mod_specs: "Especificaciones del Fondo",
+                mod_captured: "Capturado por",
+                spec_resolution: "Dimensiones",
+                spec_format: "Formato",
+                spec_downloads: "Descargas",
+                spec_size: "Tamaño",
+                mod_palette_title: "Paleta de Colores Extraída (Haz clic para copiar)",
+                quality_label: "Seleccionar Calidad:",
+                opt_original: "Calidad Original UHD",
+                opt_desktop: "Escritorio Estándar (1920x1080)",
+                opt_mobile: "Retrato Móvil Vertical (1080x1920)",
+                btn_download: "Descargar Atmósfera",
+                download_started: "¡Descarga iniciada!",
+                toast_saved: "¡Atmósfera guardada en favoritos!",
+                toast_removed: "Eliminado de favoritos",
+                toast_ambience: "Sonido ambiental sincronizado",
+                toast_copy: "Hexadecimal copiado:",
+                toast_rain: "Efecto de lluvia activado",
+                toast_fog: "Niebla del bosque superpuesta",
+                toast_sun: "Rayos de luz solar activados",
+                footer_brand_desc: "Un proyecto interactivo de curación de fondos de pantalla diseñado para llevar la tranquilidad de la naturaleza directamente a tu pantalla.",
+                footer_links_title: "Reinos Atmosféricos",
+                footer_license_title: "Licencia de Contenido",
+                footer_license_desc: "Todos los recursos visuales son gratuitos para su uso personal y comercial gracias a la licencia abierta de Unsplash.",
+                cat_forest_link: "Bosques Neblinosos",
+                cat_mountain_link: "Cumbres Alpinas",
+                cat_ocean_link: "Abismos del Océano",
+                cat_rain_link: "Estados de Ánimo Lluviosos",
+
+                "All Realities": "Todas las Realidades",
+                "Forest": "Bosque",
+                "Mountains": "Montañas",
+                "Ocean": "Océano",
+                "Waterfalls": "Cascadas",
+                "Sunset": "Atardecer",
+                "Rainy Mood": "Día Lluvioso",
+                "Night Sky": "Cielo Nocturno",
+                "Showing All Wallpapers": "Mostrando Todos los Fondos",
+                "Results for": "Resultados para"
+            },
+            ja: {
+                logo_sub: "大自然の聖域",
+                ambience_title: "環境音プレイヤー",
+                sound_forest: "🌲 森のささやき",
+                sound_rain: "🌧️ 深い雨の音",
+                sound_ocean: "🌊 静かな波",
+                sound_crickets: "🌙 秋の虫の声",
+                nav_favorites: "お気に入り",
+                nav_weather: "気候シミュレート",
+                weather_title: "大気の切り替え",
+                effect_rain: "リアルの雨",
+                effect_fog: "深い霧の層",
+                effect_sun: "木漏れ日の光",
+                hero_pill: "最高のプレミアム自然壁紙",
+                hero_title1: "地球の調べと",
+                hero_title2: "美しい森の響き",
+                hero_desc: "高解像度のプレミアムなデスクトップおよびモバイル環境。天候をカスタマイズし、心地よい大自然の音色と調和する旅へ導きます。",
+                search_btn: "発見する",
+                hero_footer: "リアルタイムの葉の舞いと音響効果を体験中",
+                category_title: "大自然の表情",
+                category_subtitle: "地球の多様な原型から素晴らしい瞬間をフィルターします",
+                total_count_label: "登録枚数:",
+                gallery_all: "すべての壁紙を表示中",
+                clear_filter: "フィルターをクリア",
+                sort_label: "並び替え:",
+                sort_featured: "おすすめコレクション",
+                sort_popular: "人気・ダウンロード順",
+                sort_landscape: "美しい横向き画像を優先",
+                no_results_title: "風が止んだ...",
+                no_results_desc: "条件に一致する壁紙が見つかりませんでした。別のキーワードで探索してみましょう！",
+                no_results_btn: "探索を再起動",
+                mod_loading: "高精細の光の波長をデコード中...",
+                mod_specs: "壁紙の技術仕様",
+                mod_captured: "撮影者",
+                spec_resolution: "解像度寸法",
+                spec_format: "ファイル形式",
+                spec_downloads: "ダウンロード数",
+                spec_size: "ファイル容量",
+                mod_palette_title: "抽出されたカラーパレット (クリックでカラーコードをコピー)",
+                quality_label: "ダウンロード画質の選択:",
+                opt_original: "オリジナルの最大解像度 (UHD Original)",
+                opt_desktop: "デスクトップ標準比率 (1920x1080)",
+                opt_mobile: "スマートフォン縦長画面用 (1080x1920)",
+                btn_download: "この風景をダウンロード",
+                download_started: "ダウンロードを開始しました！",
+                toast_saved: "お気に入りに保存しました！",
+                toast_removed: "お気に入りから削除しました",
+                toast_ambience: "自然音プログラムが同期しました",
+                toast_copy: "カラーコードをコピーしました:",
+                toast_rain: "降雨シミュレーターが有効になりました",
+                toast_fog: "濃霧レイヤーが適用されました",
+                toast_sun: "太陽光エフェクトがアクティブになりました",
+                footer_brand_desc: "静かな自然環境をあなたのデバイスにもたらすために設計された、細部まで計算された高品質な対話型風景壁紙サイト。",
+                footer_links_title: "人気の自然領域",
+                footer_license_title: "ライセンス規約について",
+                footer_license_desc: "掲載されている全てのビジュアル素材は、Unsplash Open Licenseに基づき、個人利用および商用利用を問わず、自由に加工してご利用いただけます。",
+                cat_forest_link: "霧深い神秘的な森",
+                cat_mountain_link: "アルプスの最高峰の嶺",
+                cat_ocean_link: "深海の青のコバルト",
+                cat_rain_link: "静寂を奏でる雨の日",
+
+                "All Realities": "すべての環境",
+                "Forest": "美しい森林",
+                "Mountains": "高い山々",
+                "Ocean": "広大な海洋",
+                "Waterfalls": "岩肌を流れる滝",
+                "Sunset": "黄昏る夕暮れ",
+                "Rainy Mood": "雨の日のムード",
+                "Night Sky": "夜空とオーロラ",
+                "Showing All Wallpapers": "すべての壁紙を表示中",
+                "Results for": "検索結果:"
+            }
+        };
+
+        // ==========================================
+        // ฐานข้อมูลวอลเปเปอร์ธรรมชาติระดับอัลตราพรีเมียม (WALLPAPER DATABASE)
+        // ==========================================
+        const WALLPAPER_DB = [
+            {
+                id: "w-001",
+                title: "Emerald Forest Canopy",
+                category: "Forest",
+                photographer: "Sebastian Unrau",
+                url: "https://images.unsplash.com/photo-1448375240586-882707db888b?q=80&w=2000&auto=format&fit=crop",
+                previewUrl: "https://images.unsplash.com/photo-1448375240586-882707db888b?q=80&w=800&auto=format&fit=crop",
+                dimensions: "5760 x 3840",
+                fileSize: "6.8 MB",
+                downloads: "42,912",
+                palette: ["#1e3e29", "#13231a", "#2b4c3f", "#4f8469", "#78a786"],
+                scenery: "landscape"
+            },
+            {
+                id: "w-002",
+                title: "Misty Alpine Crests",
+                category: "Mountains",
+                photographer: "Kalen Emsley",
+                url: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=2000&auto=format&fit=crop",
+                previewUrl: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?q=80&w=800&auto=format&fit=crop",
+                dimensions: "4000 x 2667",
+                fileSize: "4.1 MB",
+                downloads: "28,140",
+                palette: ["#2d3b45", "#161b24", "#5b6d76", "#7e9099", "#d0d9dd"],
+                scenery: "landscape"
+            },
+            {
+                id: "w-003",
+                title: "Solitary Ocean Abyss",
+                category: "Ocean",
+                photographer: "Guillaume de Germain",
+                url: "https://images.unsplash.com/photo-1505118380757-91f5f5632de0?q=80&w=2000&auto=format&fit=crop",
+                previewUrl: "https://images.unsplash.com/photo-1505118380757-91f5f5632de0?q=80&w=800&auto=format&fit=crop",
+                dimensions: "3456 x 4608",
+                fileSize: "3.2 MB",
+                downloads: "19,451",
+                palette: ["#02121e", "#0a2d42", "#134e6f", "#44819d", "#85b4cd"],
+                scenery: "portrait"
+            },
+            {
+                id: "w-004",
+                title: "Celestial Cascade",
+                category: "Waterfalls",
+                photographer: "Robert Lukeman",
+                url: "https://images.unsplash.com/photo-1432406186174-2b24f4860367?q=80&w=2000&auto=format&fit=crop",
+                previewUrl: "https://images.unsplash.com/photo-1432406186174-2b24f4860367?q=80&w=800&auto=format&fit=crop",
+                dimensions: "4200 x 2800",
+                fileSize: "5.4 MB",
+                downloads: "35,110",
+                palette: ["#141920", "#2c3b38", "#4e594d", "#7c8c83", "#ccd1cc"],
+                scenery: "landscape"
+            },
+            {
+                id: "w-005",
+                title: "Golden Hour Solace",
+                category: "Sunset",
+                photographer: "Johannes Plenio",
+                url: "https://images.unsplash.com/photo-1472214222555-d404758b1c42?q=80&w=2000&auto=format&fit=crop",
+                previewUrl: "https://images.unsplash.com/photo-1472214222555-d404758b1c42?q=80&w=800&auto=format&fit=crop",
+                dimensions: "4608 x 3072",
+                fileSize: "5.9 MB",
+                downloads: "41,009",
+                palette: ["#1d1a15", "#3f2814", "#774213", "#c17c2a", "#fad075"],
+                scenery: "landscape"
+            },
+            {
+                id: "w-006",
+                title: "Raindrops on Glass Canopy",
+                category: "Rainy Mood",
+                photographer: "Valentin Müller",
+                url: "https://images.unsplash.com/photo-1515694346937-94d85e41e6f0?q=80&w=2000&auto=format&fit=crop",
+                previewUrl: "https://images.unsplash.com/photo-1515694346937-94d85e41e6f0?q=80&w=800&auto=format&fit=crop",
+                dimensions: "3840 x 5760",
+                fileSize: "8.1 MB",
+                downloads: "24,812",
+                palette: ["#0a0d13", "#1b212f", "#3c465d", "#64738e", "#a2b1cd"],
+                scenery: "portrait"
+            },
+            {
+                id: "w-007",
+                title: "Sublime Aurora Borealis",
+                category: "Night Sky",
+                photographer: "Vincent Ledvina",
+                url: "https://images.unsplash.com/photo-1579033461380-adb47c3eb938?q=80&w=2000&auto=format&fit=crop",
+                previewUrl: "https://images.unsplash.com/photo-1579033461380-adb47c3eb938?q=80&w=800&auto=format&fit=crop",
+                dimensions: "4500 x 3000",
+                fileSize: "7.4 MB",
+                downloads: "56,419",
+                palette: ["#020c15", "#0a2624", "#124933", "#2c894f", "#6fcc7c"],
+                scenery: "landscape"
+            },
+            {
+                id: "w-008",
+                title: "Whispering Redwoods",
+                category: "Forest",
+                photographer: "Lukasz Szmigiel",
+                url: "https://images.unsplash.com/photo-1473448912268-2022ce9509d8?q=80&w=2000&auto=format&fit=crop",
+                previewUrl: "https://images.unsplash.com/photo-1473448912268-2022ce9509d8?q=80&w=800&auto=format&fit=crop",
+                dimensions: "5184 x 3456",
+                fileSize: "6.2 MB",
+                downloads: "33,025",
+                palette: ["#162114", "#2c4021", "#54733e", "#a3b26c", "#dfdba3"],
+                scenery: "landscape"
+            },
+            {
+                id: "w-009",
+                title: "Yosemite Monolith",
+                category: "Mountains",
+                photographer: "Anselm",
+                url: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?q=80&w=2000&auto=format&fit=crop",
+                previewUrl: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?q=80&w=800&auto=format&fit=crop",
+                dimensions: "3840 x 2160",
+                fileSize: "4.8 MB",
+                downloads: "48,901",
+                palette: ["#10151a", "#29312b", "#495a49", "#708c6a", "#c7cfb7"],
+                scenery: "landscape"
+            },
+            {
+                id: "w-010",
+                title: "Midnight Ocean Swells",
+                category: "Ocean",
+                photographer: "Silas Baisch",
+                url: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=2000&auto=format&fit=crop",
+                previewUrl: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=800&auto=format&fit=crop",
+                dimensions: "6000 x 4000",
+                fileSize: "8.4 MB",
+                downloads: "72,112",
+                palette: ["#040a13", "#0e2034", "#204663", "#4f82a4", "#9ec1db"],
+                scenery: "landscape"
+            },
+            {
+                id: "w-011",
+                title: "Crimson Horizon",
+                category: "Sunset",
+                photographer: "Zbynek",
+                url: "https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?q=80&w=2000&auto=format&fit=crop",
+                previewUrl: "https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?q=80&w=800&auto=format&fit=crop",
+                dimensions: "4000 x 3000",
+                fileSize: "5.1 MB",
+                downloads: "19,002",
+                palette: ["#120c08", "#33160a", "#612209", "#9c4611", "#d98b48"],
+                scenery: "landscape"
+            },
+            {
+                id: "w-012",
+                title: "Starry Night Solitude",
+                category: "Night Sky",
+                photographer: "Judson Rappaport",
+                url: "https://images.unsplash.com/photo-1506318137071-a8e063b4bec0?q=80&w=2000&auto=format&fit=crop",
+                previewUrl: "https://images.unsplash.com/photo-1506318137071-a8e063b4bec0?q=80&w=800&auto=format&fit=crop",
+                dimensions: "3840 x 2400",
+                fileSize: "6.9 MB",
+                downloads: "64,120",
+                palette: ["#020308", "#0b1220", "#1e293b", "#3d4b64", "#7b8ea8"],
+                scenery: "landscape"
+            },
+            {
+                id: "w-013",
+                title: "Ethereal Mossy Cascade",
+                category: "Waterfalls",
+                photographer: "Lukas Kloeppel",
+                url: "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?q=80&w=2000&auto=format&fit=crop",
+                previewUrl: "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?q=80&w=800&auto=format&fit=crop",
+                dimensions: "5472 x 3648",
+                fileSize: "7.1 MB",
+                downloads: "38,204",
+                palette: ["#0d1d17", "#1f3b2e", "#447055", "#7da588", "#b8d0be"],
+                scenery: "landscape"
+            },
+            {
+                id: "w-014",
+                title: "Monsoon Mist in Pines",
+                category: "Rainy Mood",
+                photographer: "Ales Krivec",
+                url: "https://images.unsplash.com/photo-1482862549707-f63cb32c5fd9?q=80&w=2000&auto=format&fit=crop",
+                previewUrl: "https://images.unsplash.com/photo-1482862549707-f63cb32c5fd9?q=80&w=800&auto=format&fit=crop",
+                dimensions: "4928 x 3264",
+                fileSize: "5.5 MB",
+                downloads: "21,399",
+                palette: ["#0f1715", "#273b33", "#4f6e60", "#84a293", "#cbd9d3"],
+                scenery: "landscape"
+            }
+        ];
+
+        // หมวดหมู่ภาพโครงสร้างข้อมูลตั้งต้น
+        const CATEGORIES = [
+            { name: "All Realities", icon: "fa-compass" },
+            { name: "Forest", icon: "fa-tree" },
+            { name: "Mountains", icon: "fa-mountain-sun" },
+            { name: "Ocean", icon: "fa-water" },
+            { name: "Waterfalls", icon: "fa-droplet" },
+            { name: "Sunset", icon: "fa-cloud-sun" },
+            { name: "Rainy Mood", icon: "fa-cloud-showers-heavy" },
+            { name: "Night Sky", icon: "fa-moon" }
+        ];
+
+        // ==========================================
+        // ตัวแปรเก็บสถานะการทำงาน (APP STATE)
+        // ==========================================
+        const state = {
+            currentLang: localStorage.getItem('aura_lang') || 'th', // ใช้ภาษาไทยเป็นภาษาเริ่มต้น
+            activeFilter: "All Realities",
+            searchQuery: "",
+            sortBy: "featured",
+            favorites: JSON.parse(localStorage.getItem('aura_favorites')) || [],
+            viewingFavorites: false,
+            effects: {
+                rain: false,
+                fog: false,
+                sunlight: false
+            }
+        };
+
+        // ==========================================
+        // จับคู่โมเดล DOM (DOM ELEMENTS SELECTION)
+        // ==========================================
+        const wallpaperGrid = document.getElementById('wallpaperGrid');
+        const categoryChips = document.getElementById('categoryChips');
+        const galleryTitle = document.getElementById('galleryTitle');
+        const clearFilterBtnContainer = document.getElementById('clearFilterBtnContainer');
+        const clearFilterBtn = document.getElementById('clearFilterBtn');
+        const sortSelect = document.getElementById('sortSelect');
+        const noResults = document.getElementById('noResults');
+        const resetSearchBtn = document.getElementById('resetSearchBtn');
+        const wallpaperCount = document.getElementById('wallpaperCount');
+        const favoriteCountBadge = document.getElementById('favoriteCountBadge');
+        const viewFavoritesBtn = document.getElementById('viewFavoritesBtn');
+        const heroSearchInput = document.getElementById('heroSearchInput');
+        const heroSearchBtn = document.getElementById('heroSearchBtn');
+        const langSelect = document.getElementById('langSelect');
+
+        // ส่วนโมดอลแสดงผลพรีวิววอลเปเปอร์
+        const wallpaperModal = document.getElementById('wallpaperModal');
+        const modalContainer = document.getElementById('modalContainer');
+        const modalBackdrop = document.getElementById('modalBackdrop');
+        const modalImg = document.getElementById('modalImg');
+        const modalImgPreloader = document.getElementById('modalImgPreloader');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalPhotographer = document.getElementById('modalPhotographer');
+        const modalCategoryPill = document.getElementById('modalCategoryPill');
+        const modalRes = document.getElementById('modalRes');
+        const modalDownloads = document.getElementById('modalDownloads');
+        const modalSize = document.getElementById('modalSize');
+        const modalPaletteContainer = document.getElementById('modalPaletteContainer');
+        const resolutionSelect = document.getElementById('resolutionSelect');
+        const modalDownloadBtn = document.getElementById('modalDownloadBtn');
+        const modalFavBtn = document.getElementById('modalFavBtn');
+        const modalFavIcon = document.getElementById('modalFavIcon');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+        const modalNotification = document.getElementById('modalNotification');
+
+        // ตัวคุมธีม สภาพอากาศ ดึงจาก HTML
+        const mainNav = document.getElementById('mainNav');
+        const weatherMenuBtn = document.getElementById('weatherMenuBtn');
+        const weatherMenu = document.getElementById('weatherMenu');
+        const weatherDropdownContainer = document.getElementById('weatherDropdownContainer');
+
+        const toggleRainBtn = document.getElementById('toggleRainBtn');
+        const rainSwitch = document.getElementById('rainSwitch');
+        const rainSwitchThumb = document.getElementById('rainSwitchThumb');
+        const rainLayer = document.getElementById('rainLayer');
+
+        const toggleFogBtn = document.getElementById('toggleFogBtn');
+        const fogSwitch = document.getElementById('fogSwitch');
+        const fogSwitchThumb = document.getElementById('fogSwitchThumb');
+        const fogLayer = document.getElementById('fogLayer');
+
+        const toggleSunlightBtn = document.getElementById('toggleSunlightBtn');
+        const sunlightSwitch = document.getElementById('sunlightSwitch');
+        const sunlightSwitchThumb = document.getElementById('sunlightSwitchThumb');
+        const sunlightLayer = document.getElementById('sunlightLayer');
+
+        const toastNotification = document.getElementById('toastNotification');
+        const toastMessage = document.getElementById('toastMessage');
+        const toastIcon = document.getElementById('toastIcon');
+
+        const ambientToggleBtn = document.getElementById('ambientToggleBtn');
+        const ambientIcon = document.getElementById('ambientIcon');
+        const ambientSelect = document.getElementById('ambientSelect');
+        const ambientAudio = document.getElementById('ambientAudio');
+
+        // การประมวลเสียงจำลองทางคณิตศาสตร์สังเคราะห์
+        let audioCtx = null;
+        let ambientNodes = [];
+        let isAmbiencePlaying = false;
+
+        // ==========================================
+        // ระบบประมวลผลแคนวาสสภาพอากาศแบบเวกเตอร์ (CANVAS CONTROLLERS)
+        // ==========================================
+        const leavesCanvas = document.getElementById('leavesCanvas');
+        const ctxLeaves = leavesCanvas.getContext('2d');
+
+        const rainCanvas = document.getElementById('rainCanvas');
+        const ctxRain = rainCanvas.getContext('2d');
+
+        let particles = [];
+        let rainDrops = [];
+        let animationFrameId = null;
+        let rainAnimationFrameId = null;
+
+        // คอนสตรัคเตอร์จำลองใบไม้พริ้วไหว
+        class LeafParticle {
+            constructor() {
+                this.reset();
+                this.y = Math.random() * leavesCanvas.height;
+            }
+
+            reset() {
+                this.x = Math.random() * leavesCanvas.width;
+                this.y = -20;
+                this.size = Math.random() * 8 + 6;
+                this.speedX = Math.random() * 1.5 - 0.5;
+                this.speedY = Math.random() * 0.8 + 0.6;
+                this.rotation = Math.random() * 360;
+                this.rotationSpeed = Math.random() * 2 - 1;
+                this.opacity = Math.random() * 0.5 + 0.2;
+                const colors = ['#2c6b4f', '#428a64', '#c98a2e', '#945f1b', '#3b5443'];
+                this.color = colors[Math.floor(Math.random() * colors.length)];
+            }
+
+            update() {
+                this.x += this.speedX + Math.sin(this.y / 30) * 0.4;
+                this.y += this.speedY;
+                this.rotation += this.rotationSpeed;
+
+                if (this.y > leavesCanvas.height + 20 || this.x > leavesCanvas.width + 20 || this.x < -20) {
+                    this.reset();
+                }
+            }
+
+            draw() {
+                ctxLeaves.save();
+                ctxLeaves.translate(this.x, this.y);
+                ctxLeaves.rotate((this.rotation * Math.PI) / 180);
+                ctxLeaves.globalAlpha = this.opacity;
+                ctxLeaves.fillStyle = this.color;
+                
+                ctxLeaves.beginPath();
+                ctxLeaves.moveTo(0, -this.size);
+                ctxLeaves.quadraticCurveTo(this.size / 2, -this.size / 2, this.size / 4, 0);
+                ctxLeaves.quadraticCurveTo(0, this.size / 2, 0, this.size);
+                ctxLeaves.quadraticCurveTo(-this.size / 4, this.size / 2, -this.size / 2, 0);
+                ctxLeaves.quadraticCurveTo(-this.size / 2, -this.size / 2, 0, -this.size);
+                ctxLeaves.fill();
+                ctxLeaves.closePath();
+                
+                ctxLeaves.restore();
+            }
+        }
+
+        // คอนสตรัคเตอร์สายฝนตกเชิงฟิสิกส์
+        class Raindrop {
+            constructor() {
+                this.reset();
+                this.y = Math.random() * rainCanvas.height;
+            }
+
+            reset() {
+                this.x = Math.random() * rainCanvas.width;
+                this.y = -20;
+                this.length = Math.random() * 25 + 15;
+                this.speed = Math.random() * 15 + 18;
+                this.opacity = Math.random() * 0.15 + 0.05;
+                this.angle = -2;
+            }
+
+            update() {
+                this.y += this.speed;
+                this.x += this.angle;
+                if (this.y > rainCanvas.height) {
+                    this.reset();
+                }
+            }
+
+            draw() {
+                ctxRain.save();
+                ctxRain.beginPath();
+                ctxRain.strokeStyle = `rgba(156, 198, 224, ${this.opacity})`;
+                ctxRain.lineWidth = 1.2;
+                ctxRain.moveTo(this.x, this.y);
+                ctxRain.lineTo(this.x + this.angle, this.y + this.length);
+                ctxRain.stroke();
+                ctxRain.restore();
+            }
+        }
+
+        function initParticles() {
+            particles = [];
+            const particleCount = Math.min(60, Math.floor(window.innerWidth / 20));
+            for (let i = 0; i < particleCount; i++) {
+                particles.push(new LeafParticle());
+            }
+        }
+
+        function initRain() {
+            rainDrops = [];
+            const dropCount = Math.min(180, Math.floor(window.innerWidth / 8));
+            for (let i = 0; i < dropCount; i++) {
+                rainDrops.push(new Raindrop());
+            }
+        }
+
+        function animateAtmosphere() {
+            ctxLeaves.clearRect(0, 0, leavesCanvas.width, leavesCanvas.height);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            animationFrameId = requestAnimationFrame(animateAtmosphere);
+        }
+
+        function animateRain() {
+            ctxRain.clearRect(0, 0, rainCanvas.width, rainCanvas.height);
+            if (state.effects.rain) {
+                rainDrops.forEach(drop => {
+                    drop.update();
+                    drop.draw();
+                });
+            }
+            rainAnimationFrameId = requestAnimationFrame(animateRain);
+        }
+
+        function resizeCanvases() {
+            leavesCanvas.width = window.innerWidth;
+            leavesCanvas.height = window.innerHeight;
+            rainCanvas.width = window.innerWidth;
+            rainCanvas.height = window.innerHeight;
+            initParticles();
+            if (state.effects.rain) {
+                initRain();
+            }
+        }
+
+        // ==========================================
+        // ระบบแปลภาษาแบบไดนามิก (LOCALIZATION ENGINE)
+        // ==========================================
+        function getTranslation(key) {
+            const lang = state.currentLang;
+            return TRANSLATIONS[lang]?.[key] || TRANSLATIONS['en']?.[key] || key;
+        }
+
+        function applyTranslations() {
+            // ค้นหาโหนดที่มีสเปก 'data-i18n' เพื่อสลับข้อความเป็นภาษาเป้าหมาย
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                const trans = getTranslation(key);
+                if (trans) {
+                    el.textContent = trans;
+                }
+            });
+
+            // แปลเพลสโฮลเดอร์ในช่องค้นหา
+            if (state.currentLang === 'th') {
+                heroSearchInput.placeholder = "ค้นหาป่าไม้, ยอดเขาสูง, มหาสมุทรสีคราม...";
+            } else if (state.currentLang === 'es') {
+                heroSearchInput.placeholder = "Buscar bosques, montañas, océanos...";
+            } else if (state.currentLang === 'ja') {
+                heroSearchInput.placeholder = "美しい森、高い山、広大な海を検索...";
+            } else {
+                heroSearchInput.placeholder = "Search forests, misty peaks, ocean depths...";
+            }
+
+            // บังคับเรนเดอร์หมวดหมู่และการเรียงเพื่ออัปเดตภาษา
+            renderCategoryChips();
+            filterAndRenderGallery();
+        }
+
+        // สลับภาษาและเซฟบันทึกค่าเก็บลง LocalStorage ป้องกันค่าหลุดเมื่อเปิดใหม่
+        langSelect.addEventListener('change', (e) => {
+            state.currentLang = e.target.value;
+            localStorage.setItem('aura_lang', state.currentLang);
+            applyTranslations();
+            showToast(getTranslation("toast_ambience"), "fa-solid fa-language text-teal-400");
+        });
+
+        // ==========================================
+        // ระบบเสียงธรรมชาติบำบัดด้วย WEB AUDIO API (SOUNDSCAPE SYNTHESIS)
+        // ==========================================
+        function initAudioContext() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function startSyntheticAmbience() {
+            initAudioContext();
+            stopSyntheticAmbience();
+
+            const type = ambientSelect.value;
+            const mainGain = audioCtx.createGain();
+            mainGain.gain.setValueAtTime(0.08, audioCtx.currentTime); 
+            mainGain.connect(audioCtx.destination);
+            ambientNodes.push(mainGain);
+
+            if (type === 'forest') {
+                // จำลองคลื่นลมพริ้วไหวด้วย Pink/White Noise สุ่มแบบความยาวแปรผัน
+                const bufferSize = 2 * audioCtx.sampleRate;
+                const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+                const output = noiseBuffer.getChannelData(0);
+                for (let i = 0; i < bufferSize; i++) {
+                    output[i] = Math.random() * 2 - 1;
+                }
+
+                const whiteNoise = audioCtx.createBufferSource();
+                whiteNoise.buffer = noiseBuffer;
+                whiteNoise.loop = true;
+
+                const filter = audioCtx.createBiquadFilter();
+                filter.type = 'bandpass';
+                filter.frequency.value = 350;
+                filter.Q.value = 1.5;
+
+                const lfo = audioCtx.createOscillator();
+                lfo.frequency.value = 0.08; 
+                const lfoGain = audioCtx.createGain();
+                lfoGain.gain.value = 120;
+
+                lfo.connect(lfoGain);
+                lfoGain.connect(filter.frequency);
+                whiteNoise.connect(filter);
+                filter.connect(mainGain);
+
+                whiteNoise.start();
+                lfo.start();
+
+                ambientNodes.push(whiteNoise, lfo, filter, lfoGain);
+
+                // แทรกเสียงนกร้องแบบสุ่มเวลา
+                const chirpTimer = setInterval(() => {
+                    if (!isAmbiencePlaying) return;
+                    playBirdChirp(mainGain);
+                }, 4000);
+                ambientNodes.push({ stop: () => clearInterval(chirpTimer) });
+
+            } else if (type === 'rain') {
+                // สังเคราะห์ฝนตกกระทบพื้นไม้
+                const bufferSize = audioCtx.sampleRate;
+                const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+                const output = noiseBuffer.getChannelData(0);
+                for (let i = 0; i < bufferSize; i++) {
+                    output[i] = Math.random() * 2 - 1;
+                }
+
+                const noise = audioCtx.createBufferSource();
+                noise.buffer = noiseBuffer;
+                noise.loop = true;
+
+                const filter = audioCtx.createBiquadFilter();
+                filter.type = 'lowpass';
+                filter.frequency.value = 800;
+
+                noise.connect(filter);
+                filter.connect(mainGain);
+                noise.start();
+
+                ambientNodes.push(noise, filter);
+
+                // เสียงฟ้าร้องครวญครางยามพายุพัด
+                const thunderTimer = setInterval(() => {
+                    if (!isAmbiencePlaying) return;
+                    playThunderRumble(mainGain);
+                }, 9000);
+                ambientNodes.push({ stop: () => clearInterval(thunderTimer) });
+
+            } else if (type === 'ocean') {
+                // คลื่นทะเลทรายกระทบฝั่งสโลว์แอมพลิจูด
+                const bufferSize = 2 * audioCtx.sampleRate;
+                const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+                const output = noiseBuffer.getChannelData(0);
+                for (let i = 0; i < bufferSize; i++) {
+                    output[i] = Math.random() * 2 - 1;
+                }
+
+                const noise = audioCtx.createBufferSource();
+                noise.buffer = noiseBuffer;
+                noise.loop = true;
+
+                const filter = audioCtx.createBiquadFilter();
+                filter.type = 'lowpass';
+                filter.frequency.value = 400;
+
+                const waveGain = audioCtx.createGain();
+                waveGain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+
+                const waveCycle = () => {
+                    if (!isAmbiencePlaying) return;
+                    const now = audioCtx.currentTime;
+                    waveGain.gain.cancelScheduledValues(now);
+                    waveGain.gain.setValueAtTime(0.05, now);
+                    waveGain.gain.linearRampToValueAtTime(0.6, now + 4);
+                    waveGain.gain.linearRampToValueAtTime(0.05, now + 8);
+                };
+                waveCycle();
+                const waveInterval = setInterval(waveCycle, 8000);
+
+                noise.connect(filter);
+                filter.connect(waveGain);
+                waveGain.connect(mainGain);
+                noise.start();
+
+                ambientNodes.push(noise, filter, waveGain, { stop: () => clearInterval(waveInterval) });
+
+            } else if (type === 'crickets') {
+                // สังเคราะห์จิ้งหรีดร้องยามค่ำคืนพึ่งความถี่สูง
+                const cricketInterval = setInterval(() => {
+                    if (!isAmbiencePlaying) return;
+                    playCricketChirp(mainGain);
+                }, 1200);
+                ambientNodes.push({ stop: () => clearInterval(cricketInterval) });
+            }
+
+            isAmbiencePlaying = true;
+            ambientIcon.className = "fa-solid fa-volume-high text-emerald-400";
+            showToast(getTranslation("toast_ambience"), "fa-solid fa-headphones");
+        }
+
+        function stopSyntheticAmbience() {
+            ambientNodes.forEach(node => {
+                try {
+                    if (node.stop) node.stop();
+                    else if (node.disconnect) node.disconnect();
+                } catch(e){}
+            });
+            ambientNodes = [];
+            isAmbiencePlaying = false;
+            ambientIcon.className = "fa-solid fa-volume-xmark text-forest-300";
+        }
+
+        function playBirdChirp(targetGain) {
+            if (!audioCtx) return;
+            const now = audioCtx.currentTime;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(1200, now);
+            osc.frequency.exponentialRampToValueAtTime(1800, now + 0.1);
+            osc.frequency.exponentialRampToValueAtTime(1300, now + 0.2);
+            osc.frequency.exponentialRampToValueAtTime(2000, now + 0.35);
+
+            gain.gain.setValueAtTime(0, now);
+            gain.gain.linearRampToValueAtTime(0.08, now + 0.05);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.4);
+
+            osc.connect(gain);
+            gain.connect(targetGain);
+            osc.start(now);
+            osc.stop(now + 0.5);
+        }
+
+        function playThunderRumble(targetGain) {
+            if (!audioCtx) return;
+            const now = audioCtx.currentTime;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(45, now);
+            osc.frequency.linearRampToValueAtTime(25, now + 1.5);
+
+            const filter = audioCtx.createBiquadFilter();
+            filter.type = 'lowpass';
+            filter.frequency.value = 65;
+
+            gain.gain.setValueAtTime(0, now);
+            gain.gain.linearRampToValueAtTime(0.7, now + 0.1);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 2.5);
+
+            osc.connect(filter);
+            filter.connect(gain);
+            gain.connect(targetGain);
+            
+            osc.start(now);
+            osc.stop(now + 3);
+        }
+
+        function playCricketChirp(targetGain) {
+            if (!audioCtx) return;
+            const now = audioCtx.currentTime;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(4500, now);
+
+            gain.gain.setValueAtTime(0, now);
+            for(let i=0; i<4; i++) {
+                const t = now + (i * 0.05);
+                gain.gain.setValueAtTime(0, t);
+                gain.gain.linearRampToValueAtTime(0.08, t + 0.02);
+                gain.gain.linearRampToValueAtTime(0, t + 0.04);
+            }
+
+            osc.connect(gain);
+            gain.connect(targetGain);
+            osc.start(now);
+            osc.stop(now + 0.3);
+        }
+
+        // ==========================================
+        // ระบบการจัดหน้าแกลเลอรีรูปภาพและปุ่มตัวเลือก (GALLERY CONTROLLERS)
+        // ==========================================
+        function renderCategoryChips() {
+            categoryChips.innerHTML = '';
+            CATEGORIES.forEach(cat => {
+                const isActive = state.activeFilter === cat.name && !state.viewingFavorites;
+                const activeClasses = isActive 
+                    ? 'bg-gradient-to-tr from-emerald-600 to-teal-500 border-emerald-400 text-white shadow-lg shadow-emerald-900/30' 
+                    : 'glass-pill hover:bg-forest-900/40 text-gray-300 hover:text-white border-forest-800/20';
+
+                const chip = document.createElement('button');
+                chip.className = `flex items-center gap-2.5 py-3 px-6 rounded-2xl text-xs font-bold tracking-wider uppercase transition-all duration-300 whitespace-nowrap active:scale-95 border ${activeClasses}`;
+                
+                // ค้นหาคำแปลสำหรับชื่อหมวดหมู่ธรรมชาติแบบเจาะจง
+                const localizedCatName = getTranslation(cat.name);
+                chip.innerHTML = `<i class="fa-solid ${cat.icon} text-sm"></i> <span>${localizedCatName}</span>`;
+                chip.addEventListener('click', () => {
+                    setCategoryFilter(cat.name);
+                });
+                categoryChips.appendChild(chip);
+            });
+        }
+
+        function setCategoryFilter(categoryName) {
+            state.activeFilter = categoryName;
+            state.viewingFavorites = false;
+            filterAndRenderGallery();
+            renderCategoryChips();
+        }
+
+        function filterAndRenderGallery() {
+            let list = [...WALLPAPER_DB];
+
+            if (state.activeFilter !== "All Realities") {
+                list = list.filter(w => w.category === state.activeFilter);
+            }
+
+            if (state.searchQuery.trim() !== "") {
+                const q = state.searchQuery.toLowerCase();
+                list = list.filter(w => 
+                    w.title.toLowerCase().includes(q) || 
+                    w.category.toLowerCase().includes(q) || 
+                    w.photographer.toLowerCase().includes(q)
+                );
+            }
+
+            if (state.viewingFavorites) {
+                list = WALLPAPER_DB.filter(w => state.favorites.includes(w.id));
+                galleryTitle.textContent = getTranslation("nav_favorites");
+                clearFilterBtnContainer.classList.remove('hidden');
+            } else {
+                if (state.searchQuery) {
+                    galleryTitle.textContent = `${getTranslation("Results for")} "${state.searchQuery}"`;
+                } else {
+                    galleryTitle.textContent = getTranslation(state.activeFilter);
+                }
+                
+                if (state.activeFilter !== "All Realities" || state.searchQuery !== "") {
+                    clearFilterBtnContainer.classList.remove('hidden');
+                } else {
+                    clearFilterBtnContainer.classList.add('hidden');
+                }
+            }
+
+            if (state.sortBy === "popular") {
+                list.sort((a,b) => parseInt(b.downloads.replace(/,/g, '')) - parseInt(a.downloads.replace(/,/g, '')));
+            } else if (state.sortBy === "scenery") {
+                list.sort((a,b) => b.scenery.localeCompare(a.scenery));
+            }
+
+            wallpaperCount.textContent = list.length;
+            favoriteCountBadge.textContent = state.favorites.length;
+
+            renderGrid(list);
+        }
+
+        function renderGrid(wallpapers) {
+            wallpaperGrid.innerHTML = '';
+            
+            if (wallpapers.length === 0) {
+                noResults.classList.remove('hidden');
+                wallpaperGrid.classList.add('hidden');
+                return;
+            }
+
+            noResults.classList.add('hidden');
+            wallpaperGrid.classList.remove('hidden');
+
+            wallpapers.forEach((w, index) => {
+                const isFavorite = state.favorites.includes(w.id);
+                const favClass = isFavorite ? 'fa-solid text-rose-500' : 'fa-regular text-gray-300 hover:text-rose-500';
+
+                const card = document.createElement('div');
+                card.className = "group glass-card rounded-2xl overflow-hidden shadow-md flex flex-col justify-between";
+                card.style.animationDelay = `${index * 50}ms`;
+
+                card.innerHTML = `
+                    <div class="relative aspect-[4/3] overflow-hidden cursor-pointer bg-forest-950" onclick="openWallpaperModal('${w.id}')">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20 opacity-80 group-hover:opacity-100 transition-opacity duration-300 z-10"></div>
+                        
+                        <img src="${w.previewUrl}" 
+                             alt="${w.title}" 
+                             loading="lazy"
+                             class="w-full h-full object-cover transform scale-100 group-hover:scale-105 transition-transform duration-700 brightness-[0.95]">
+                        
+                        <div class="absolute top-3 left-3 z-20 flex items-center gap-1.5">
+                            <span class="glass-pill text-[9px] font-bold tracking-widest uppercase px-2.5 py-1 text-emerald-300">${getTranslation(w.category)}</span>
+                            ${w.scenery === 'portrait' ? '<span class="glass-pill text-[9px] font-semibold tracking-wide px-2 py-0.5 text-amber-200"><i class="fa-solid fa-mobile-screen-button mr-1"></i>Mobile</span>' : ''}
+                        </div>
+
+                        <div class="absolute top-3 right-3 z-20">
+                            <button onclick="event.stopPropagation(); toggleFavorite('${w.id}')" class="w-8 h-8 rounded-full bg-black/40 backdrop-blur-md hover:bg-black/60 flex items-center justify-center transition-all border border-white/10">
+                                <i class="${favClass} fa-heart text-xs"></i>
+                            </button>
+                        </div>
+
+                        <div class="absolute bottom-3 left-3 right-3 z-20 flex items-center justify-between translate-y-1 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300">
+                            <p class="text-[10px] text-white/90 font-medium">Res: ${w.dimensions.split(' ')[0]}</p>
+                            <span class="text-[9px] text-emerald-400 bg-emerald-950/80 px-2 py-0.5 rounded-md border border-emerald-500/20"><i class="fa-solid fa-download mr-1"></i>${w.downloads}</span>
+                        </div>
+                    </div>
+
+                    <div class="p-4 space-y-3">
+                        <div class="flex items-start justify-between gap-2">
+                            <h4 class="font-syne font-bold text-gray-100 leading-snug tracking-wide group-hover:text-emerald-300 transition-colors cursor-pointer" onclick="openWallpaperModal('${w.id}')">${w.title}</h4>
+                        </div>
+                        <div class="flex items-center justify-between text-[11px] text-forest-400">
+                            <p>${getTranslation("mod_captured")} <span class="text-gray-300 font-medium">${w.photographer}</span></p>
+                            <p>${w.fileSize}</p>
+                        </div>
+                    </div>
+                `;
+                wallpaperGrid.appendChild(card);
+            });
+        }
+
+        // ==========================================
+        // ระบบภาพถูกใจ (FAVORITES HANDLING WITH LOCALSTORAGE)
+        // ==========================================
+        function toggleFavorite(id) {
+            const index = state.favorites.indexOf(id);
+            if (index === -1) {
+                state.favorites.push(id);
+                showToast(getTranslation("toast_saved"), "fa-solid fa-heart text-rose-500");
+            } else {
+                state.favorites.splice(index, 1);
+                showToast(getTranslation("toast_removed"), "fa-solid fa-heart-crack text-gray-400");
+            }
+            localStorage.setItem('aura_favorites', JSON.stringify(state.favorites));
+            filterAndRenderGallery();
+            
+            const activeModalId = modalFavBtn.getAttribute('data-active-id');
+            if (activeModalId === id) {
+                updateModalFavoriteButtonState(id);
+            }
+        }
+
+        function updateModalFavoriteButtonState(id) {
+            const isFav = state.favorites.includes(id);
+            if (isFav) {
+                modalFavIcon.className = "fa-solid fa-heart text-rose-500 text-xl";
+            } else {
+                modalFavIcon.className = "fa-regular fa-heart text-gray-400 text-xl group-hover:text-rose-500";
+            }
+        }
+
+        // ==========================================
+        // ระบบเรียกดูป๊อปอัพและดาวน์โหลด (PREVIEW & DOWNLOAD)
+        // ==========================================
+        let currentModalWallpaper = null;
+
+        function openWallpaperModal(id) {
+            const w = WALLPAPER_DB.find(item => item.id === id);
+            if (!w) return;
+
+            currentModalWallpaper = w;
+            modalFavBtn.setAttribute('data-active-id', id);
+
+            modalTitle.textContent = w.title;
+            modalPhotographer.textContent = w.photographer;
+            modalCategoryPill.textContent = getTranslation(w.category);
+            modalRes.textContent = w.dimensions;
+            modalDownloads.textContent = w.downloads;
+            modalSize.textContent = w.fileSize;
+
+            modalPaletteContainer.innerHTML = '';
+            w.palette.forEach(color => {
+                const block = document.createElement('div');
+                block.className = "w-7 h-7 rounded-lg shadow-sm border border-white/5 transition-all hover:scale-110 cursor-pointer";
+                block.style.backgroundColor = color;
+                block.title = color;
+                block.onclick = () => {
+                    const tempInput = document.createElement('input');
+                    tempInput.value = color;
+                    document.body.appendChild(tempInput);
+                    tempInput.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(tempInput);
+                    showToast(`${getTranslation("toast_copy")} ${color}`, "fa-solid fa-palette");
+                };
+                modalPaletteContainer.appendChild(block);
+            });
+
+            modalImgPreloader.classList.remove('hidden');
+            modalImg.classList.add('opacity-0');
+            modalImg.src = w.url;
+
+            modalImg.onload = () => {
+                modalImgPreloader.classList.add('hidden');
+                modalImg.classList.remove('opacity-0');
+                modalImg.classList.add('opacity-100');
+            };
+
+            updateModalFavoriteButtonState(id);
+
+            wallpaperModal.classList.remove('hidden');
+            setTimeout(() => {
+                modalBackdrop.classList.remove('opacity-0');
+                modalBackdrop.classList.add('opacity-100');
+                modalContainer.classList.remove('scale-95', 'opacity-0');
+                modalContainer.classList.add('scale-100', 'opacity-100');
+            }, 50);
+
+            document.body.classList.add('overflow-y-hidden');
+        }
+
+        function closeModal() {
+            modalBackdrop.classList.remove('opacity-100');
+            modalBackdrop.classList.add('opacity-0');
+            modalContainer.classList.remove('scale-100', 'opacity-100');
+            modalContainer.classList.add('scale-95', 'opacity-0');
+
+            setTimeout(() => {
+                wallpaperModal.classList.add('hidden');
+                document.body.classList.remove('overflow-y-hidden');
+            }, 300);
+        }
+
+        function handleWallpaperDownload() {
+            if (!currentModalWallpaper) return;
+
+            const resolution = resolutionSelect.value;
+            let downloadUrl = currentModalWallpaper.url;
+
+            if (resolution === 'desktop') {
+                downloadUrl = currentModalWallpaper.url + "&w=1920&h=1080&fit=crop";
+            } else if (resolution === 'mobile') {
+                downloadUrl = currentModalWallpaper.url + "&w=1080&h=1920&fit=crop";
+            }
+
+            modalNotification.classList.remove('hidden');
+            
+            const link = document.createElement('a');
+            link.href = downloadUrl;
+            link.target = "_blank";
+            link.download = `${currentModalWallpaper.title.replace(/\s+/g, '_')}_${resolution}.jpg`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+
+            setTimeout(() => {
+                modalNotification.classList.add('hidden');
+                showToast(getTranslation("download_started"), "fa-solid fa-file-arrow-down");
+            }, 2500);
+        }
+
+        // ==========================================
+        // ระบบจำลองบรรยากาศตามฤดูกาล (ATMOSPHERIC WEATHER SWITCHES)
+        // ==========================================
+        function toggleRain() {
+            state.effects.rain = !state.effects.rain;
+            
+            if (state.effects.rain) {
+                initRain();
+                animateRain();
+                rainLayer.classList.remove('opacity-0');
+                rainLayer.classList.add('opacity-100');
+                rainSwitch.className = "w-8 h-4 bg-emerald-500 rounded-full relative transition-all";
+                rainSwitchThumb.style.left = "calc(100% - 15px)";
+                showToast(getTranslation("toast_rain"), "fa-solid fa-cloud-showers-heavy");
+                
+                if (!isAmbiencePlaying) {
+                    ambientSelect.value = 'rain';
+                    startSyntheticAmbience();
+                }
+            } else {
+                rainLayer.classList.remove('opacity-100');
+                rainLayer.classList.add('opacity-0');
+                rainSwitch.className = "w-8 h-4 bg-gray-700 rounded-full relative transition-all";
+                rainSwitchThumb.style.left = "1px";
+                if(rainAnimationFrameId) cancelAnimationFrame(rainAnimationFrameId);
+            }
+        }
+
+        function toggleFog() {
+            state.effects.fog = !state.effects.fog;
+
+            if (state.effects.fog) {
+                fogLayer.classList.remove('opacity-0');
+                fogLayer.classList.add('opacity-100');
+                fogSwitch.className = "w-8 h-4 bg-emerald-500 rounded-full relative transition-all";
+                fogSwitchThumb.style.left = "calc(100% - 15px)";
+                showToast(getTranslation("toast_fog"), "fa-solid fa-smog");
+            } else {
+                fogLayer.classList.remove('opacity-100');
+                fogLayer.classList.add('opacity-0');
+                fogSwitch.className = "w-8 h-4 bg-gray-700 rounded-full relative transition-all";
+                fogSwitchThumb.style.left = "1px";
+            }
+        }
+
+        function toggleSunlight() {
+            state.effects.sunlight = !state.effects.sunlight;
+
+            if (state.effects.sunlight) {
+                sunlightLayer.classList.remove('opacity-0');
+                sunlightLayer.classList.add('opacity-100');
+                sunlightSwitch.className = "w-8 h-4 bg-emerald-500 rounded-full relative transition-all";
+                sunlightSwitchThumb.style.left = "calc(100% - 15px)";
+                showToast(getTranslation("toast_sun"), "fa-solid fa-sun");
+            } else {
+                sunlightLayer.classList.remove('opacity-100');
+                sunlightLayer.classList.add('opacity-0');
+                sunlightSwitch.className = "w-8 h-4 bg-gray-700 rounded-full relative transition-all";
+                sunlightSwitchThumb.style.left = "1px";
+            }
+        }
+
+        // ==========================================
+        // การแสดงพ็อพแจ้งเตือนด่วน (TOAST ENGINE)
+        // ==========================================
+        let toastTimeout = null;
+        function showToast(message, iconClass) {
+            clearTimeout(toastTimeout);
+            toastMessage.textContent = message;
+            toastIcon.className = iconClass;
+            
+            toastNotification.classList.remove('opacity-0', 'translate-y-[-20px]');
+            toastNotification.classList.add('opacity-100', 'translate-y-0');
+
+            toastTimeout = setTimeout(() => {
+                toastNotification.classList.remove('opacity-100', 'translate-y-0');
+                toastNotification.classList.add('opacity-0', 'translate-y-[-20px]');
+            }, 3000);
+        }
+
+        // ==========================================
+        // ตัวจัดการเหตุการณ์และการเปิดใช้งานระบบตั้งต้น
+        // ==========================================
+        window.addEventListener('load', () => {
+            // โหลดภาษาที่ค้างไว้
+            langSelect.value = state.currentLang;
+            
+            resizeCanvases();
+            animateAtmosphere();
+            applyTranslations(); // ทำการแปลภาษาหน้าเว็บทั้งหมดทันที
+            
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    mainNav.classList.add('bg-[#050C09]/90', 'backdrop-blur-md', 'shadow-xl');
+                } else {
+                    mainNav.classList.remove('bg-[#050C09]/90', 'backdrop-blur-md', 'shadow-xl');
+                }
+            });
+        });
+
+        window.addEventListener('resize', resizeCanvases);
+
+        sortSelect.addEventListener('change', () => {
+            state.sortBy = sortSelect.value;
+            filterAndRenderGallery();
+        });
+
+        function performSearch() {
+            state.searchQuery = heroSearchInput.value;
+            state.viewingFavorites = false;
+            filterAndRenderGallery();
+            document.getElementById('galleryTitle').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        heroSearchBtn.addEventListener('click', performSearch);
+        heroSearchInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') performSearch();
+        });
+
+        clearFilterBtn.addEventListener('click', () => {
+            state.searchQuery = "";
+            state.activeFilter = "All Realities";
+            state.viewingFavorites = false;
+            heroSearchInput.value = "";
+            renderCategoryChips();
+            filterAndRenderGallery();
+        });
+
+        resetSearchBtn.addEventListener('click', () => {
+            state.searchQuery = "";
+            state.activeFilter = "All Realities";
+            state.viewingFavorites = false;
+            heroSearchInput.value = "";
+            renderCategoryChips();
+            filterAndRenderGallery();
+        });
+
+        viewFavoritesBtn.addEventListener('click', () => {
+            state.viewingFavorites = !state.viewingFavorites;
+            if (state.viewingFavorites) {
+                viewFavoritesBtn.classList.remove('text-gray-300');
+                viewFavoritesBtn.classList.add('bg-rose-950/40', 'border-rose-500/30', 'text-white');
+                state.activeFilter = "All Realities";
+                renderCategoryChips();
+            } else {
+                viewFavoritesBtn.classList.add('text-gray-300');
+                viewFavoritesBtn.classList.remove('bg-rose-950/40', 'border-rose-500/30', 'text-white');
+            }
+            filterAndRenderGallery();
+        });
+
+        weatherMenuBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            weatherMenu.classList.toggle('hidden');
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!weatherDropdownContainer.contains(e.target)) {
+                weatherMenu.classList.add('hidden');
+            }
+        });
+
+        toggleRainBtn.addEventListener('click', toggleRain);
+        toggleFogBtn.addEventListener('click', toggleFog);
+        toggleSunlightBtn.addEventListener('click', toggleSunlight);
+
+        closeModalBtn.addEventListener('click', closeModal);
+        modalBackdrop.addEventListener('click', closeModal);
+        modalDownloadBtn.addEventListener('click', handleWallpaperDownload);
+        modalFavBtn.addEventListener('click', () => {
+            if (currentModalWallpaper) {
+                toggleFavorite(currentModalWallpaper.id);
+            }
+        });
+
+        ambientToggleBtn.addEventListener('click', () => {
+            if (isAmbiencePlaying) {
+                stopSyntheticAmbience();
+            } else {
+                startSyntheticAmbience();
+            }
+        });
+
+        ambientSelect.addEventListener('change', () => {
+            if (isAmbiencePlaying) {
+                startSyntheticAmbience();
+            }
+        });
+
+    </script>
+</body>
+</html>
